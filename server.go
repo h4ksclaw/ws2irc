@@ -38,9 +38,8 @@ type Config struct {
 }
 
 func makeConfig() Config {
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("Error loading .env file")
+	if err := godotenv.Load(); err != nil {
+		log.Println("No .env file found, falling back to environment variables")
 	}
 
 	allowed_origin := os.Getenv("ALLOWED_ORIGIN")
