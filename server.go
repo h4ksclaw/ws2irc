@@ -154,11 +154,10 @@ func main() {
 		log.Println("New client from ", r.RemoteAddr)
 
 		client_ip := strings.Split(r.RemoteAddr, ":")[0]
-    if config.max_per_ip > 0 {
-      if value, ok := connected_clients[client_ip]; ok && value >= config.max_per_ip {
+		if config.max_per_ip > 0 && connected_clients[client_ip] >= config.max_per_ip {
 			w.WriteHeader(http.StatusForbidden)
 			w.Write([]byte("403 - Too many ongoing connections from your ip"))
-      println("Bloking it")
+			log.Printf("Blocking connection from %s: %d active clients exceeds max_per_ip limit of %d", client_ip, connected_clients[client_ip], config.max_per_ip)
 			return
 		}
 		if _, ok := connected_clients[client_ip]; ok {
