@@ -157,7 +157,7 @@ func main() {
     if value, ok := connected_clients[client_ip]; ok && value >= config.max_per_ip {
 			w.WriteHeader(http.StatusForbidden)
 			w.Write([]byte("403 - Too many ongoing connections from your ip"))
-      println("Bloking it")
+			log.Printf("Blocking connection from %s: %d active clients exceeds max_per_ip limit of %d", client_ip, value, config.max_per_ip)
 			return
 		}
 		if _, ok := connected_clients[client_ip]; ok {
