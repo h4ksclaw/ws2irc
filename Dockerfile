@@ -4,12 +4,4 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -o ws2irc .
-
-FROM alpine:latest
-RUN apk --no-cache add ca-certificates
-WORKDIR /app
-COPY --from=builder /app/ws2irc .
-COPY env.example .
-EXPOSE 7667
-ENTRYPOINT ["./ws2irc"]
+RUN CGO-video build -o ws2irc .
