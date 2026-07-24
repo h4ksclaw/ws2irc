@@ -44,6 +44,10 @@ func makeConfig() Config {
 
 	allowed_origin := os.Getenv("ALLOWED_ORIGIN")
 	max_ip, err := strconv.Atoi(os.Getenv("MAX_PER_IP"))
+	if err != nil {
+		debug("MAX_PER_IP not set or invalid, defaulting to 0")
+		max_ip = 0
+	}
 	max_per_ip := uint16(max_ip)
 	var config = Config{
 		listen_host:    os.Getenv("LISTEN_HOST"),
